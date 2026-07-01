@@ -82,7 +82,7 @@ Resources:
           lambda_client = boto3.client('lambda')
 
           # Patrones que consideramos "secretos mal configurados"
-          SENSITIVE_KEYS = ['PASSWORD', 'SECRET', 'API_KEY', 'TOKEN', 'CREDENTIAL']
+          SENSITIVE_KEYS = ['PASSWORD', 'DB_PASSWORD', 'SECRET', 'API_KEY', 'TOKEN', 'CREDENTIAL']
 
           def lambda_handler(event, context):
               try:
