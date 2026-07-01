@@ -16,7 +16,7 @@ Esta arquitectura impulsada por eventos actúa como un guardián de Integración
 
 | Servicio / Herramienta | Descripción del Requisito |
 | :--- | :--- |
-| **AWS CloudTrail** | Debe estar **ENCENDIDO** y registrando *Management Events* en la región donde vas a hacer la prueba (como vimos en la Práctica 11). |
+| **AWS CloudTrail** | Debe estar **ENCENDIDO** y registrando *Management Events* en la región donde vas a hacer la prueba. |
 | **Despliegue Regional** | A diferencia de IAM, AWS Lambda es un servicio regional. Puedes desplegar este stack en tu región favorita (ej. `eu-west-1` o `us-east-1`), pero asegúrate de hacer las pruebas en esa misma región. |
 
 ---
