@@ -3,8 +3,6 @@
 ## 🎯 Objetivo de la Práctica
 Detectar y mitigar en tiempo real una de las vulnerabilidades más críticas en el desarrollo nativo en la nube: la inyección de secretos en texto plano (contraseñas, tokens, API Keys) dentro de las variables de entorno de funciones AWS Lambda. El sistema pondrá la función comprometida en "cuarentena" bloqueando su ejecución automáticamente.
 
-
-
 ## 🏛️ Arquitectura de la Solución
 
 Esta arquitectura impulsada por eventos actúa como un guardián de Integración Continua (CI/CD):
@@ -12,13 +10,13 @@ Esta arquitectura impulsada por eventos actúa como un guardián de Integración
 2. **El Bus de Eventos (Amazon EventBridge):** Intercepta el evento y dispara el motor de seguridad.
 3. **El Motor (AWS Lambda SecOps):** Analiza las variables de entorno de la nueva función. Si detecta claves sospechosas (ej. `DB_PASSWORD`), modifica la función afectada reduciendo su concurrencia reservada a `0`, aislandola para que no pueda ser ejecutada ni explotada.
 
+# NOTA IMPORTANTE: Desplegar en **us-east-1**
+
 ## 📋 Requisitos Previos
 
 | Servicio / Herramienta | Descripción del Requisito |
 | :--- | :--- |
 | **AWS CloudTrail** | Debe estar **ENCENDIDO** y registrando *Management Events* en la región donde vas a hacer la prueba. |
-| **Despliegue Regional** | A diferencia de IAM, AWS Lambda es un servicio regional. Puedes desplegar este stack en tu región favorita (ej. `eu-west-1` o `us-east-1`), pero asegúrate de hacer las pruebas en esa misma región. |
-
 ---
 
 ## 🚀 Despliegue de Infraestructura como Código (IaC)
@@ -176,7 +174,7 @@ aws cloudformation deploy \
   --template-file secrets-exposure-remediation.yaml \
   --stack-name SecOps-Secrets-Auditor \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region eu-west-1
+  --region us-east-1
 
 ```
 
