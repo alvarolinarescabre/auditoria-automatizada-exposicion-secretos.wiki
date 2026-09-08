@@ -175,7 +175,8 @@ Ejecuta el despliegue asegurándote de usar la región donde tengas CloudTrail a
 aws cloudformation deploy \
   --template-file secrets-exposure-remediation.yaml \
   --stack-name SecOps-Secrets-Auditor \
-  --capabilities CAPABILITY_NAMED_IAM
+  --capabilities CAPABILITY_NAMED_IAM \
+  --region eu-west-1
 
 ```
 
